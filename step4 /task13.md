@@ -1,6 +1,6 @@
 # Review: v1-0001 / v1-0002 — Keep real column names of relations not printed in FROM
 
-## What the patch does (Problem)
+## Problem
 
 When a query has a merged `USING` column of an unnamed join,
 `ruleutils.c` renames other columns with the same name (`x` -> `x_1`) so the
