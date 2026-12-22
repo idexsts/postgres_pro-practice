@@ -19,6 +19,13 @@ of the global comparison with `USING` names. Their columns are always
 qualified with the relation name (`t.x`, `new.x`, `old.x`), so they cannot be
 confused with the merged column. Relations in `FROM` are not affected.
 
+## Environment
+
+- OS: Windows Subsystem for Linux (WSL), Ubuntu-based
+- Branch: `master` (PostgreSQL 20devel)
+- Commit: `b737f47d98d58786404b0cdc99d40a04ed7091e7` (Mon Dec 21 12:00:42 2026 -0500)
+- Comparison server: PostgreSQL 18.4 (without the patch)
+
 ## Summary
 
 Applied both patches (v1-0001, v1-0002) to current `master`.
