@@ -50,6 +50,6 @@ on `t` / `new` / `old`, so the text does not read back.
 
 - **make installcheck-world**: Tested — Yes, Passed — Yes
 - **Implements feature**: Tested — Yes, Passed — Yes
-- **Documentation**: Tested — No, Passed — No (patch does not change docs)
+- **Documentation**: Tested — No, Passed — No (no actual docs)
 
-No issues found. The patch fixes the reported problem.
+
