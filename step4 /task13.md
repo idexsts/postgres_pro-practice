@@ -24,6 +24,7 @@ create rule r as on update to a
   where t.x = new.x and ca.x = old.x;
 
 select pg_get_ruledef(oid) from pg_rewrite where rulename = 'r';
+```
 
 ### Result on master with the patch
 
@@ -33,3 +34,22 @@ CREATE RULE r AS
   UPDATE t SET y = 1
   FROM (a ca FULL JOIN b cb USING (x))
   WHERE ((t.x = new.x) AND (ca.x = old.x));
+```
+
+No `_1` suffix — `t.x`, `new.x`, `old.x` are real column names.
+
+### Comparison on PostgreSQL 18.4 without the patch
+
+```sql
+WHERE ((t.x_1 = new.x_1) AND (ca.x = old.x_1));
+```
+This confirms the bug: on 18.4 the rule prints with `_1`, which does not exist
+on `t` / `new` / `old`, so the text does not read back.
+
+## Verdict
+
+- **make installcheck-world**: Tested — Yes, Passed — Yes
+- **Implements feature**: Tested — Yes, Passed — Yes
+- **Documentation**: Tested — No, Passed — No (patch does not change docs)
+
+No issues found. The patch fixes the reported problem.
