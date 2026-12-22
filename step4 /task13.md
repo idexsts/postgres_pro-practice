@@ -1,5 +1,24 @@
 # Review: v1-0001 / v1-0002 — Keep real column names of relations not printed in FROM
 
+## What the patch does
+
+When a query has a merged `USING` column of an unnamed join,
+`ruleutils.c` renames other columns with the same name (`x` -> `x_1`) so the
+merged column can be referenced unambiguously.
+
+For relations that are printed in `FROM`, this works: a column alias list is
+printed to define the new names.
+
+But for a relation that is **not** printed in `FROM` (the target of
+`UPDATE` / `DELETE` / `MERGE`, `NEW` and `OLD` of a rule), there is no place
+to print that alias list. So the renamed columns (`t.x_1`, `new.x_1`,
+`old.x_1`) are defined nowhere, and the rule text does not read back.
+
+The patch keeps the real column names for such relations and leaves them out
+of the global comparison with `USING` names. Their columns are always
+qualified with the relation name (`t.x`, `new.x`, `old.x`), so they cannot be
+confused with the merged column. Relations in `FROM` are not affected.
+
 ## Summary
 
 Applied both patches (v1-0001, v1-0002) to current `master`.
